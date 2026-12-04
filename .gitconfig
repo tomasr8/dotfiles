@@ -30,4 +30,8 @@
         purr = pull --rebase
         # when you know there's nothing local to rebase, be explicit about fast-forwarding
         puff = pull --ff-only
-
+        cpr = !sh -c 'git fetch upstream pull/$1/head:$2 && git switch $2' -
+        # and a shorthand
+        pm = pull --ff-only upstream master
+        # Switch to master
+        m = switch master

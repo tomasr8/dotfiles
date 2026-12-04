@@ -23,8 +23,5 @@
             }
         ]
     },
-    "vscode_custom_css.imports": [
-        "file:///home/tomas/Desktop/dotfiles/purple.css"
-    ],
     "window.titleBarStyle": "custom"
 }
