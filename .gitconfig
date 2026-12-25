@@ -11,7 +11,7 @@
 [rerere]
         enabled = true
 [url "git@github.com:"]
-		# For git clone gh:user/repo
+	# For git clone gh:user/repo
         insteadOf = "gh:"
         pushInsteadOf = "https://github.com/"
 [alias]
