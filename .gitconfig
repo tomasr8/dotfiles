@@ -1,9 +1,6 @@
 [user]
         email = tomas.roun8@gmail.com
         name = Tomas Roun
-[core]
-#       pager = delta
-        editor = code --wait
 [diff]
         algorithm = histogram
 [merge]
@@ -19,6 +16,7 @@
         b = branch
         c = commit
         s = status
+        sw = switch
         dh = diff HEAD
         cb = checkout -b
         # https://github.com/ThiefMaster/myd0t
@@ -31,7 +29,9 @@
         # when you know there's nothing local to rebase, be explicit about fast-forwarding
         puff = pull --ff-only
         cpr = !sh -c 'git fetch upstream pull/$1/head:$2 && git switch $2' -
-        # and a shorthand
-        pm = pull --ff-only upstream master
-        # Switch to master
-        m = switch master
+        # Helper to get either the master or main branch
+        mb = "!for b in master main; do git show-ref -q --verify refs/heads/$b && echo $b && exit; done; echo 'no master or main branch' >&2; exit 1"
+        # Switch to master or main
+        m = "!b=$(git mb) && git switch $b"
+        # Pull from master or main
+        pm = "!b=$(git mb) && r=$(git remote | grep -x upstream || echo origin) && git pull --ff-only $r $b"
